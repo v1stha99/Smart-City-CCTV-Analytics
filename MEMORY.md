@@ -1,0 +1,1 @@
+- [Fixed overlay controls not working in processed video tab](overlay-fix.md) — Enhanced queue zone visibility and added error detection for overlay drawing

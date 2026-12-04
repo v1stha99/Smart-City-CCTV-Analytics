@@ -1,0 +1,89 @@
+calibration:
+  dst_points:
+  - - 0.0
+    - 0.0
+  - - 21.0
+    - 0.0
+  - - 21.0
+    - 80.0
+  - - 0.0
+    - 80.0
+  show_calibration_lines: true
+  show_queue_zone: true
+  src_points:
+  - - 400.0
+    - 75.0
+  - - 525.0
+    - 75.0
+  - - 1322.0
+    - 535.0
+  - - -418.0
+    - 535.0
+  verification:
+    expected_distance_meters: 21.0
+    pt_a:
+    - 400.0
+    - 75.0
+    pt_b:
+    - 525.0
+    - 75.0
+cloud:
+  enabled: true
+  local_stream_path: data/output/telemetry_stream.jsonl
+  project_id: ''
+  subscription_id: cctv-traffic-telemetry-sub
+  topic_id: cctv-traffic-telemetry
+detection:
+  target_classes:
+    0: person
+    1: bicycle
+    2: car
+    3: motorcycle
+    5: bus
+    7: truck
+model:
+  confidence_threshold: 0.25
+  device: cpu
+  iou_threshold: 0.45
+  weights: models/yolov8n.pt
+physics:
+  incident:
+    congestion_emission_factor: 2.0
+    deceleration_threshold_mps2: 4.0
+    idling_emission_rate_gps: 0.5
+    stalled_speed_threshold_kmh: 3.0
+    stalled_time_threshold_seconds: 3.0
+    ttc_threshold_seconds: 1.5
+  queue:
+    high_threshold: 4
+    moderate_threshold: 2
+    speed_threshold_kmh: 25.0
+    zone_polygon_meters:
+    - - 0.0
+      - 66.0
+    - - 21.0
+      - 66.0
+    - - 21.0
+      - 80.0
+    - - 0.0
+      - 80.0
+  speed:
+    ema_alpha: 0.35
+    max_speed_kmh: 160.0
+    max_window_frames: 10
+    min_window_frames: 3
+telemetry:
+  log_interval_frames: 30
+tracker:
+  max_age: 30
+  max_cosine_distance: 0.3
+  n_init: 3
+  nms_max_overlap: 1.0
+  nn_budget: 100
+video:
+  default_source: data\raw\serbia.mp4
+  display: false
+  frame_stride: 2
+  output_dir: data/output
+  rotation: 0
+  save_annotated: true
